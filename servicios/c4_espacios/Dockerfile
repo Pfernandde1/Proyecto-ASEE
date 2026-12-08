@@ -5,7 +5,7 @@ WORKDIR /usr/src/app
 RUN python3 -m venv /venv
 ENV PATH="/venv/bin:$PATH"
 
-RUN pip install --upgrade pip
+RUN pip install --only-binary :all: --upgrade pip
 
 COPY . .
 RUN pip install --no-cache-dir .
