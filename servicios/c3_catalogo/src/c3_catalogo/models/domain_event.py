@@ -61,7 +61,7 @@ class DomainEvent(BaseModel):
             if kwargs:
                 raise ValueError("If a position argument is used, keyword arguments cannot be used.")
             kwargs = {"actual_instance": args[0]}
-            super().__init__(**kwargs)
+        super().__init__(**kwargs)
 
     # Añadido por servicios/generar.py: FastAPI valida el cuerpo con model_validate.
     @model_validator(mode='before')
