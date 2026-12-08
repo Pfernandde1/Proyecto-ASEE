@@ -38,7 +38,7 @@ class ArtistCreate(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Biografía breve del artista.")
     image: Optional[StrictStr] = Field(default=None, description="URL de la imagen que se muestra en la web.")
     spotify_id: Optional[StrictStr] = Field(default=None, description="Identificador del artista en Spotify, para enlazar su perfil.")
-    __properties: ClassVar[List[str]] = ["artist_id", "name", "musicgenre", "description", "image", "spotify_id"]
+    _properties: ClassVar[List[str]] = ["artist_id", "name", "musicgenre", "description", "image", "spotify_id"]
 
     @field_validator('artist_id')
     def artist_id_validate_regular_expression(cls, value):
