@@ -38,7 +38,7 @@ class ArtistUpdate(BaseModel):
     image: Optional[StrictStr] = Field(default=None, description="URL de la imagen que se muestra en la web.")
     spotify_id: Optional[StrictStr] = Field(default=None, description="Identificador del artista en Spotify, para enlazar su perfil.")
     status: Optional[ArtistStatus] = None
-    __properties: ClassVar[List[str]] = ["name", "musicgenre", "description", "image", "spotify_id", "status"]
+    _properties: ClassVar[List[str]] = ["name", "musicgenre", "description", "image", "spotify_id", "status"]
 
     model_config = {
         "populate_by_name": True,
