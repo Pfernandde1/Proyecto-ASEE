@@ -11,7 +11,7 @@ WORKDIR /app
 
 # 1) Dependencias primero: esta capa se reutiliza mientras no cambie requirements.txt
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --only-binary :all: -r requirements.txt
 
 # 2) Código: apis/ y models/ (generados desde el YAML), impl/ y dao/ (nuestros)
 COPY src/ ./src/
